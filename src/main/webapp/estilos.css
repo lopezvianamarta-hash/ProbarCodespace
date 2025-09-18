@@ -1,0 +1,79 @@
+# Formulario Solicitante en columna y responsivo
+#formSolicitante {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 30px auto;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+#formSolicitante label, #formSolicitante span {
+    display: flex;
+    flex-direction: column;
+    font-weight: 500;
+    gap: 4px;
+}
+#formSolicitante input, #formSolicitante select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 2px;
+}
+@media (max-width: 900px) {
+    #formSolicitante {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 600px) {
+    #formSolicitante {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        font-size: 15px;
+    }
+    #formSolicitante label, #formSolicitante span {
+        font-size: 15px;
+    }
+}
+# Estilo para campos de fecha con bordes redondeados
+input[type="date"] {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    font-size: 15px;
+    outline: none;
+    margin-top: 5px;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+h1 {
+    color: #2c3e50;
+    margin-top: 40px;
+}
+button {
+    background: #3498db;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+button:hover {
+    background: #217dbb;
+}
+#mensaje {
+    margin-top: 20px;
+    color: #555;
+}

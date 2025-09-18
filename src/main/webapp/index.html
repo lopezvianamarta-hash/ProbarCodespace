@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Demo Web Simple</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <h2>Formulario Solicitante</h2>
+    <form id="formSolicitante" style="margin-bottom:30px; background:#f9f9f9; padding:20px; border-radius:10px; max-width:600px; margin:auto;">
+        <label>NIF/NIE:
+            <input type="text" name="identidad" id="nifnieSolicitante" required>
+        </label>
+        <label>Nombre:
+            <input type="text" name="nombre" required>
+        </label>
+        <label>Apellidos:
+            <input type="text" name="apellidos" required>
+        </label>
+        <label>Tipo de vía:
+            <input type="text" name="tipoVia">
+        </label>
+        <label>Nombre de vía:
+            <input type="text" name="nombreVia">
+        </label>
+        <label>Número:
+            <input type="text" name="numero">
+        </label>
+        <label>Piso:
+            <input type="text" name="piso">
+        </label>
+        <label>Puerta:
+            <input type="text" name="puerta">
+        </label>
+        <label>Escalera:
+            <input type="text" name="escalera">
+        </label>
+        <label>Código Postal:
+            <input type="text" name="codigoPostal">
+        </label>
+        <label>Municipio:
+            <input type="text" name="municipio">
+        </label>
+        <label>Provincia:
+            <input type="text" name="provincia">
+        </label>
+        <label>País:
+            <input type="text" name="pais">
+        </label>
+        <label>Edad:
+            <input type="number" name="edad" id="edadSolicitante" min="0" readonly>
+        </label>
+        <label>Fecha de nacimiento:
+            <input type="date" name="fechaNacimiento" id="fechaNacimientoSolicitante">
+        </label>
+        <label>Género:
+            <select name="genero" id="generoSolicitante" onchange="mostrarGeneroOtro()">
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+                <option value="No binario">No binario</option>
+                <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </label>
+        <span id="campoGeneroOtro" style="display:none;">
+            <label>Define el género:
+                <input type="text" name="generoOtro" id="generoOtroSolicitante" style="color:red; border:1px solid red;" required>
+            </label>
+        </span>
+        <label>Sexo:
+            <select name="sexo" id="sexoSolicitante">
+                <option value="Hombre">Hombre</option>
+                <option value="Mujer">Mujer</option>
+                <option value="Intersexual">Intersexual</option>
+                <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </label>
+    <button type="submit">Enviar</button>
+    <span id="resultadoSolicitante" style="margin-left:20px;"></span>
+    </form>
+
+    <h1>Bienvenido a la Demo Web</h1>
+    <p id="mensaje">Haz clic en el botón para saludar.</p>
+    <p id="fecha-hora"></p>
+    <div style="margin-top:30px;">
+        <label>Fecha 1: <input type="date" id="fecha1"></label>
+        <label style="margin-left:20px;">Fecha 2: <input type="date" id="fecha2"></label>
+        <button onclick="validarFechas()" style="margin-left:20px;">Validar Fechas</button>
+        <span id="resultado-fechas" style="margin-left:20px;"></span>
+    </div>
+    <div style="margin-top:20px;">
+        <label for="selectSaludo">Selecciona una opción:</label>
+        <select id="selectSaludo">
+            <option value="1">Hola</option>
+            <option value="2">Adiós</option>
+            <option value="3">Que te den</option>
+        </select>
+    </div>
+    <button onclick="saludar()">Saludar</button>
+    <script src="script.js"></script>
+    <script>
+    // Validación NIF/NIE español
+    function validarNifNie(valor) {
+        valor = valor.toUpperCase();
+        // NIF: 8 dígitos y letra
+        var nif = /^\d{8}[A-HJ-NP-TV-Z]$/;
+        // NIE: X, Y o Z seguido de 7 dígitos y letra
+        var nie = /^[XYZ]\d{7}[A-HJ-NP-TV-Z]$/;
+        if (nif.test(valor)) {
+            var letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+            var numero = valor.substr(0, 8);
+            var letra = valor.charAt(8);
+            return letra === letras.charAt(parseInt(numero, 10) % 23);
+        } else if (nie.test(valor)) {
+            var letras = 'TRWAGMYFPDXBNJZSQVHLCKE';
+            var niePrefix = valor.charAt(0) === 'X' ? 0 : valor.charAt(0) === 'Y' ? 1 : 2;
+            var numero = niePrefix + valor.substr(1, 7);
+            var letra = valor.charAt(8);
+            return letra === letras.charAt(parseInt(numero, 10) % 23);
+        }
+        return false;
+    }
+
+    var nifnieInput = document.getElementById('nifnieSolicitante');
+    var resultado = document.getElementById('resultadoSolicitante');
+    nifnieInput.addEventListener('blur', function() {
+        var valor = nifnieInput.value.trim();
+        if (valor && !validarNifNie(valor)) {
+            alert('NIF/NIE incorrecto');
+            resultado.textContent = '';
+        } else {
+            resultado.textContent = '';
+        }
+    });
+    document.getElementById('formSolicitante').addEventListener('submit', function(e) {
+        var nifnie = nifnieInput.value.trim();
+        if (!validarNifNie(nifnie)) {
+            e.preventDefault();
+            alert('NIF/NIE incorrecto');
+            resultado.textContent = '';
+        } else {
+            resultado.textContent = '';
+        }
+    });
+    </script>
+    <script>
+    function mostrarGeneroOtro() {
+        var genero = document.getElementById('generoSolicitante').value;
+        var campo = document.getElementById('campoGeneroOtro');
+        var input = document.getElementById('generoOtroSolicitante');
+        if (genero === 'Otro') {
+            campo.style.display = 'inline';
+            input.required = true;
+        } else {
+            campo.style.display = 'none';
+            input.required = false;
+            input.value = '';
+        }
+    }
+    </script>
+    <script>
+    // Calcular edad automáticamente al cambiar la fecha de nacimiento
+    document.addEventListener('DOMContentLoaded', function() {
+        const fechaNac = document.getElementById('fechaNacimientoSolicitante');
+        const edad = document.getElementById('edadSolicitante');
+        if (fechaNac && edad) {
+            fechaNac.addEventListener('change', function() {
+                if (this.value) {
+                    const hoy = new Date();
+                    const nacimiento = new Date(this.value);
+                    let edadNum = hoy.getFullYear() - nacimiento.getFullYear();
+                    const m = hoy.getMonth() - nacimiento.getMonth();
+                    if (m < 0 || (m === 0 && hoy.getDate() < nacimiento.getDate())) {
+                        edadNum--;
+                    }
+                    edad.value = edadNum >= 0 ? edadNum : '';
+                } else {
+                    edad.value = '';
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>
